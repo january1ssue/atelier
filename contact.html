@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Contact - Commissions</title>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+                background: linear-gradient(
+                    135deg,
+                    #0a1628 0%,
+                    #1a2744 50%,
+                    #0f1b35 100%
+                );
+                color: #e0e8ff;
+                overflow-x: hidden;
+                min-height: 100vh;
+            }
+
+            .stars {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                pointer-events: none;
+                z-index: 0;
+            }
+
+            .star {
+                position: absolute;
+                width: 2px;
+                height: 2px;
+                background: #6b9fff;
+                border-radius: 50%;
+                animation: twinkle 3s infinite;
+            }
+
+            @keyframes twinkle {
+                0%,
+                100% {
+                    opacity: 0.3;
+                }
+                50% {
+                    opacity: 1;
+                }
+            }
+
+            nav {
+                position: fixed;
+                top: 0;
+                width: 100%;
+                padding: 1.5rem 5%;
+                backdrop-filter: blur(10px);
+                background: rgba(10, 22, 40, 0.8);
+                z-index: 1000;
+                border-bottom: 1px solid rgba(107, 159, 255, 0.1);
+            }
+
+            nav ul {
+                list-style: none;
+                display: flex;
+                justify-content: flex-end;
+                gap: 2rem;
+            }
+
+            nav a {
+                color: #a8c5ff;
+                text-decoration: none;
+                font-weight: 500;
+                transition: color 0.3s;
+                position: relative;
+                padding-bottom: 5px;
+            }
+
+            nav a:hover {
+                color: #6b9fff;
+            }
+
+            nav a.active {
+                color: #6b9fff;
+            }
+
+            nav a.active::after {
+                content: "";
+                position: absolute;
+                bottom: -8px;
+                left: 0;
+                right: 0;
+                height: 2px;
+                background: #6b9fff;
+                border-radius: 2px;
+            }
+
+            .container {
+                position: relative;
+                z-index: 1;
+                max-width: 1400px;
+                margin: 0 auto;
+                padding: 0 5%;
+            }
+
+            .contact-header {
+                text-align: center;
+                padding: 150px 0 80px;
+                animation: fadeInUp 1s ease;
+            }
+
+            @keyframes fadeInUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(30px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            .contact-header h1 {
+                font-size: 4rem;
+                margin-bottom: 1rem;
+                background: linear-gradient(135deg, #6b9fff 0%, #a8c5ff 100%);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+            }
+
+            .contact-header p {
+                font-size: 1.3rem;
+                color: #a8c5ff;
+            }
+
+            .contact-content {
+                display: grid;
+                grid-template-columns: 1.5fr 1fr;
+                gap: 3rem;
+                margin-bottom: 6rem;
+            }
+
+            .contact-form-section {
+                background: rgba(26, 39, 68, 0.5);
+                border: 1px solid rgba(107, 159, 255, 0.2);
+                border-radius: 20px;
+                padding: 3rem;
+                backdrop-filter: blur(10px);
+            }
+
+            .commission-form {
+                display: flex;
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .form-group {
+                display: flex;
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .form-group label {
+                color: #a8c5ff;
+                font-weight: 600;
+                font-size: 0.95rem;
+            }
+
+            .form-group input,
+            .form-group select,
+            .form-group textarea {
+                padding: 1rem;
+                border-radius: 10px;
+                border: 1px solid rgba(107, 159, 255, 0.3);
+                background: rgba(10, 22, 40, 0.5);
+                color: #e0e8ff;
+                font-family: inherit;
+                font-size: 1rem;
+                transition: all 0.3s;
+            }
+
+            .form-group input:focus,
+            .form-group select:focus,
+            .form-group textarea:focus {
+                outline: none;
+                border-color: #6b9fff;
+                box-shadow: 0 0 0 3px rgba(107, 159, 255, 0.1);
+            }
+
+            .form-group textarea {
+                resize: vertical;
+                min-height: 120px;
+            }
+
+            .form-group input::placeholder,
+            .form-group textarea::placeholder {
+                color: #5a7ba8;
+            }
+
+            .btn {
+                padding: 1rem 2.5rem;
+                border: none;
+                border-radius: 50px;
+                font-size: 1.1rem;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.3s;
+                text-decoration: none;
+                display: inline-block;
+            }
+
+            .btn-primary {
+                background: linear-gradient(135deg, #4a7fdd 0%, #6b9fff 100%);
+                color: white;
+                box-shadow: 0 10px 30px rgba(107, 159, 255, 0.3);
+            }
+
+            .btn-primary:hover:not(:disabled) {
+                transform: translateY(-3px);
+                box-shadow: 0 15px 40px rgba(107, 159, 255, 0.5);
+            }
+
+            .btn-primary:disabled {
+                opacity: 0.6;
+                cursor: not-allowed;
+            }
+
+            .contact-info-section {
+                display: flex;
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .info-card {
+                background: rgba(26, 39, 68, 0.5);
+                border: 1px solid rgba(107, 159, 255, 0.2);
+                border-radius: 20px;
+                padding: 2rem;
+                backdrop-filter: blur(10px);
+                transition: all 0.3s;
+            }
+
+            .info-card:hover {
+                border-color: #6b9fff;
+                transform: translateY(-5px);
+            }
+
+            .info-icon {
+                font-size: 2.5rem;
+                margin-bottom: 1rem;
+            }
+
+            .info-card h3 {
+                color: #6b9fff;
+                font-size: 1.3rem;
+                margin-bottom: 0.5rem;
+            }
+
+            .info-card p {
+                color: #a8c5ff;
+                line-height: 1.6;
+            }
+
+            .info-link {
+                display: inline-block;
+                margin-top: 1rem;
+                color: #6b9fff;
+                text-decoration: none;
+                font-weight: 600;
+                transition: color 0.3s;
+            }
+
+            .info-link:hover {
+                color: #a8c5ff;
+            }
+
+            .social-links {
+                display: flex;
+                flex-direction: column;
+                gap: 0.8rem;
+                margin-top: 1rem;
+            }
+
+            .social-btn {
+                padding: 0.8rem 1.5rem;
+                background: rgba(107, 159, 255, 0.1);
+                border: 1px solid rgba(107, 159, 255, 0.3);
+                border-radius: 10px;
+                color: #6b9fff;
+                text-decoration: none;
+                text-align: center;
+                font-weight: 600;
+                transition: all 0.3s;
+            }
+
+            .social-btn:hover {
+                background: rgba(107, 159, 255, 0.2);
+                border-color: #6b9fff;
+                transform: translateX(5px);
+            }
+
+            .process-card {
+                background: rgba(107, 159, 255, 0.05);
+            }
+
+            .process-list {
+                margin-top: 1rem;
+                padding-left: 1.5rem;
+                color: #a8c5ff;
+                line-height: 2;
+            }
+
+            .process-list li {
+                margin-bottom: 0.5rem;
+            }
+
+            footer {
+                text-align: center;
+                padding: 3rem;
+                border-top: 1px solid rgba(107, 159, 255, 0.1);
+                color: #8ba7d6;
+            }
+
+            @media (max-width: 1024px) {
+                .contact-content {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            @media (max-width: 768px) {
+                .contact-header h1 {
+                    font-size: 2.5rem;
+                }
+
+                .contact-form-section {
+                    padding: 2rem;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="stars" id="stars"></div>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="portfolio.html">Portfolio</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+        </nav>
+
+        <div class="container">
+            <section class="contact-header">
+                <h1>Let's Work Together</h1>
+                <p>
+                    Fill out the form below or reach out directly via email or
+                    social media
+                </p>
+            </section>
+
+            <div class="contact-content">
+                <div class="contact-form-section">
+                    <!-- FORM WITH FORMSPREE EMAIL MODE -->
+                    <form
+                        class="commission-form"
+                        id="commissionForm"
+                        action="https://formspree.io/f/xblnppdn"
+                        method="POST"
+                    >
+                        <div class="form-group">
+                            <label for="name">Your Name *</label>
+                            <input
+                                type="text"
+                                id="name"
+                                name="name"
+                                required
+                                placeholder="John Doe"
+                            />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input
+                                type="email"
+                                id="email"
+                                name="_replyto"
+                                required
+                                placeholder="your.email@example.com"
+                            />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="service">Service Type *</label>
+                            <select id="service" name="service" required>
+                                <option value="">Select a service...</option>
+                                <option value="illustration">
+                                    Illustration
+                                </option>
+                                <option value="character">
+                                    Character Design
+                                </option>
+                                <option value="custom">Custom Artwork</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="budget">Budget Range</label>
+                            <select id="budget" name="budget">
+                                <option value="">Select your budget...</option>
+                                <option value="5-10">$5 - $10</option>
+                                <option value="10-25">$10 - $25</option>
+                                <option value="25-50">$25 - $50</option>
+                                <option value="50-100">$50 - $100</option>
+                                <option value="100-250">$100 - $250</option>
+                                <option value="250-500">$250 - $500</option>
+                                <option value="500+">$500+</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="deadline">Deadline (Optional)</label>
+                            <input type="date" id="deadline" name="deadline" />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Project Details *</label>
+                            <textarea
+                                id="message"
+                                name="message"
+                                rows="6"
+                                required
+                                placeholder="Tell me about your project, including style preferences, dimensions, and any reference images you have..."
+                            ></textarea>
+                        </div>
+
+                        <!-- Hidden field to prevent spam -->
+                        <input
+                            type="hidden"
+                            name="_subject"
+                            value="New Commission Request!"
+                        />
+
+                        <button type="submit" class="btn btn-primary">
+                            Submit Request
+                        </button>
+                    </form>
+                </div>
+
+                <div class="contact-info-section">
+                    <div class="info-card">
+                        <div class="info-icon">📧</div>
+                        <h3>Email</h3>
+                        <p>skywasastra@gmail.com</p>
+                        <a href="mailto:skywasastra@gmail.com" class="info-link"
+                            >Send an Email →</a
+                        >
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-icon">⏱️</div>
+                        <h3>Response Time</h3>
+                        <p>I typically respond within 24-48 hours</p>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-icon">💬</div>
+                        <h3>Social Media</h3>
+                        <div class="social-links">
+                            <a
+                                href="https://twitter.com/SkylessAstra_7"
+                                class="social-btn"
+                                target="_blank"
+                                >Twitter</a
+                            >
+                            <a
+                                href="https://instagram.com/absoluteastra"
+                                class="social-btn"
+                                target="_blank"
+                                >Instagram</a
+                            >
+                            <a
+                                href="https://discord.gg/YOUR_INVITE_CODE"
+                                class="social-btn"
+                                target="_blank"
+                                >Discord</a
+                            >
+                        </div>
+                    </div>
+
+                    <div class="info-card process-card">
+                        <h3>Commission Process</h3>
+                        <ol class="process-list">
+                            <li>Submit your request with details</li>
+                            <li>Receive a quote and timeline</li>
+                            <li>Approve and pay 20% deposit</li>
+                            <li>Review sketches and provide feedback</li>
+                            <li>Receive final artwork after full payment</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2024 SkylessAstra. All rights reserved.</p>
+        </footer>
+
+        <script>
+            // Generate animated stars
+            const starsContainer = document.getElementById("stars");
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement("div");
+                star.className = "star";
+                star.style.left = Math.random() * 100 + "%";
+                star.style.top = Math.random() * 100 + "%";
+                star.style.animationDelay = Math.random() * 3 + "s";
+                starsContainer.appendChild(star);
+            }
+
+            // Form submission handling
+            const form = document.getElementById("commissionForm");
+            const submitBtn = form.querySelector('button[type="submit"]');
+
+            form.addEventListener("submit", function (e) {
+                // Show loading state
+                submitBtn.textContent = "Sending...";
+                submitBtn.disabled = true;
+            });
+        </script>
+    </body>
+</html>
